@@ -7,6 +7,11 @@ cask "phosphor" do
   desc "Free and open-source iOS device manager"
   homepage "https://github.com/momenbasel/Phosphor"
 
+  livecheck do
+    url :url
+    strategy :github_latest
+  end
+
   depends_on macos: :sonoma
 
   app "Phosphor.app"
@@ -15,4 +20,10 @@ cask "phosphor" do
     "~/Library/Caches/com.phosphor.app",
     "~/Library/Preferences/com.phosphor.app.plist",
   ]
+
+  caveats <<~EOS
+    This cask installs Phosphor.app. Device access uses pymobiledevice3.
+    Check its availability with 'command -v pymobiledevice3'.
+    See https://github.com/momenbasel/Phosphor#installation for setup.
+  EOS
 end
